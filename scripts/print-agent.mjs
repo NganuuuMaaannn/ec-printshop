@@ -22,8 +22,8 @@ const printerProfile = {
   supportsColor: true,
   paperSizes: ["A4", "Letter", "Legal"],
   speedPpm: 9,
-  centsPerBlackPage: 10,
-  centsPerColorPage: 35,
+  centsPerBlackPage: 300,
+  centsPerColorPage: 1000,
   maxCopies: 80,
   capabilities: ["Color documents", "School papers", "Forms"],
 };
@@ -31,7 +31,7 @@ const printerProfile = {
 const paperUpchargeCents = {
   A4: 0,
   Letter: 0,
-  Legal: 4,
+  Legal: 200,
 };
 
 const qualityMultiplier = {
@@ -550,7 +550,7 @@ function estimatePrintJob(draft) {
         duplexMultiplier,
     ),
   );
-  const serviceFeeCents = Math.max(15, Math.round(subtotalCents * 0.05));
+  const serviceFeeCents = 0;
   const qualityDelay = draft.quality === "high" ? 4 : draft.quality === "draft" ? 0 : 2;
   const etaMinutes = Math.max(
     2,

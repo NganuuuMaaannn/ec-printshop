@@ -84,8 +84,8 @@ export const PRINTERS: Printer[] = [
     supportsColor: true,
     paperSizes: ["A4", "Letter", "Legal"],
     speedPpm: 9,
-    centsPerBlackPage: 10,
-    centsPerColorPage: 35,
+    centsPerBlackPage: 300,
+    centsPerColorPage: 1000,
     maxCopies: 80,
     capabilities: ["Color documents", "School papers", "Forms"],
   },
@@ -99,8 +99,8 @@ export const PRINTERS: Printer[] = [
     supportsColor: true,
     paperSizes: ["A4", "Letter"],
     speedPpm: 24,
-    centsPerBlackPage: 10,
-    centsPerColorPage: 32,
+    centsPerBlackPage: 300,
+    centsPerColorPage: 1000,
     maxCopies: 120,
     capabilities: ["Color documents", "Reports", "Flyers"],
   },
@@ -114,7 +114,7 @@ export const PRINTERS: Printer[] = [
     supportsColor: false,
     paperSizes: ["A4", "Letter", "Legal"],
     speedPpm: 38,
-    centsPerBlackPage: 8,
+    centsPerBlackPage: 250,
     centsPerColorPage: 0,
     maxCopies: 250,
     capabilities: ["Fast black text", "Double-sided", "Bulk handouts"],
@@ -124,7 +124,7 @@ export const PRINTERS: Printer[] = [
 const paperUpchargeCents: Record<PaperSize, number> = {
   A4: 0,
   Letter: 0,
-  Legal: 4,
+  Legal: 200,
 };
 
 const qualityMultiplier: Record<PrintQuality, number> = {
@@ -161,7 +161,7 @@ export function estimatePrintJob(draft: PrintJobDraft): PrintJobEstimate {
         duplexMultiplier,
     ),
   );
-  const serviceFeeCents = Math.max(15, Math.round(subtotalCents * 0.05));
+  const serviceFeeCents = 0;
   const qualityDelay = draft.quality === "high" ? 4 : draft.quality === "draft" ? 0 : 2;
   const etaMinutes = Math.max(
     2,
@@ -180,9 +180,9 @@ export function estimatePrintJob(draft: PrintJobDraft): PrintJobEstimate {
 }
 
 export function formatMoney(cents: number): string {
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat("en-PH", {
     style: "currency",
-    currency: "USD",
+    currency: "PHP",
   }).format(cents / 100);
 }
 
