@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "print-agent": "node scripts/print-agent.mjs",
     "lint": "eslint"
   },
   "dependencies": {

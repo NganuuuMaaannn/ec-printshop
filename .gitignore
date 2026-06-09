@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# local print uploads
+/.print-jobs/
+
 # production
 /build
 
